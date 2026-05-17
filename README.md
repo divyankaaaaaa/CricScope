@@ -185,6 +185,7 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 </td>
 
 <td width="50%" valign="top">
+- Advanced SHAP-based explainable AI insights
 
 ### Design System
 
