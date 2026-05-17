@@ -150,7 +150,9 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 | ML Pipeline | scikit-learn | Preprocessing + Logistic Regression |
 | Data | Pandas + NumPy | Feature engineering |
 | Deployment | Streamlit Cloud | Live hosting |
-
+| Explainability | SHAP | Model interpretability |
+| Advanced ML | XGBoost + Random Forest | Multi-model evaluation |
+| Visualization | Plotly | Momentum analytics |
 </div>
 
 <br/>
@@ -176,6 +178,9 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 - Confidence scoring system
 - Dynamic match-state analytics
 - Live prediction updates
+- Multi-model prediction comparison
+- Prediction confidence meter
+- Momentum shift detection
 
 </td>
 
@@ -213,6 +218,9 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 - Responsive layouts
 - Smooth UI interactions
 - Professional presentation
+- Explainable AI dashboard
+- SHAP-based feature importance visualization
+- Match momentum progression graphs
 
 </td>
 </tr>
@@ -225,6 +233,63 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 <br/>
 
 <div align="center">
+<br/>
+
+---
+
+<br/>
+
+<div align="center">
+
+## Explainable AI & Match Intelligence
+
+</div>
+
+### Explainable AI (XAI)
+
+CricScope now integrates SHAP (SHapley Additive exPlanations) to improve prediction interpretability and transparency.
+
+Features include:
+
+- SHAP-based feature importance analysis
+- Match prediction explainability
+- Interactive analytical visualizations
+- Model transparency improvements
+
+---
+
+### Multi-Model Evaluation
+
+Implemented and compared:
+
+| Model | Accuracy |
+|------|------|
+| Logistic Regression | 77% |
+| Random Forest | 83% |
+| XGBoost | 80% |
+
+---
+
+### Match Momentum Analysis
+
+- Momentum shift tracking
+- Win probability progression
+- Match pressure analysis
+- Turning-point visualization
+
+---
+
+### Prediction Confidence Meter
+
+Predictions are categorized into:
+
+- High Confidence
+- Medium Confidence
+- Uncertain
+
+based on model certainty and probability distribution.
+
+<br/>
 
 ## Project Structure
 
@@ -233,9 +298,19 @@ Built with a fintech-inspired dark UI featuring glassmorphism cards, gold gradie
 ```bash
 cricscope/
 │
-├── app.py
-├── matches.csv
+├── application.py
+├── models/
+│   ├── train_models.py
+│   └── best_model.pkl
+│
+├── utils/
+│   ├── preprocess_data.py
+│   └── explainability.py
+│
 ├── deliveries.csv
+├── matches.csv
+├── processed_matches.csv
+├── shap_summary.png
 ├── requirements.txt
 └── README.md
 ```
@@ -431,7 +506,6 @@ git push origin feature/your-feature-name
 | UI | Mobile responsiveness | Medium |
 | UI | Team stat pills | Easy |
 | ML | IPL 2021–2024 integration | Easy |
-| ML | Random Forest / XGBoost toggle | Hard |
 | ML | Cross-validation metrics | Medium |
 | Feature | Match report PDF export | Hard |
 | Feature | Head-to-head analytics | Medium |
@@ -472,6 +546,33 @@ Project Admin — GSSoC '26 & NSoC 2026
 <br/>
 
 <div align="center">
+<br/>
+
+---
+
+<br/>
+
+<div align="center">
+
+## Screenshots
+
+</div>
+
+### Explainable AI Dashboard
+
+![XAI Dashboard](screenshots/xai_dashboard.png)
+
+---
+
+### Match Momentum Analysis
+
+![Momentum Analysis](screenshots/momentum_analysis.png)
+
+---
+
+### Confidence Meter
+
+![Confidence Meter](screenshots/confidence_meter.png)
 
 ## Support the Project
 

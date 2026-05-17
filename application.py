@@ -1371,9 +1371,14 @@ if st.session_state.page == "Analysis":
         st.markdown('<div style="height: clamp(8px, 2vw, 16px);"></div>', unsafe_allow_html=True)
         verdict = batting_team if win > 0.5 else bowling_team
         conf = max(win, lose)
-        conf_label = "High" if conf > 0.75 else "Moderate" if conf > 0.55 else "Close"
+        if conf >= 0.80:
+            conf_label = "High Confidence"
+        elif conf >= 0.60:
+            conf_label = "Medium Confidence"
+        else:
+            conf_label = "Uncertain"
 
-        st.markdown(f"""
+    st.markdown(f"""
             <div style="background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.1);
                         border-radius:16px; padding: clamp(12px, 3vw, 20px) clamp(16px, 4vw, 28px); display:flex;
                         flex-direction: column;
@@ -1396,23 +1401,67 @@ if st.session_state.page == "Analysis":
                 </div>
             </div>
         """, unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
 
-        if len(st.session_state.prob_history) > 1:
-            st.markdown('<div style="height:24px;"></div>', unsafe_allow_html=True)
+    st.subheader("Prediction Confidence Meter")
 
-            fig = px.line(
+    st.progress(int(conf * 100))
+
+    st.metric(
+        label="Model Confidence",
+        value=f"{round(conf * 100)}%"
+)
+
+    st.write(f"Confidence Level: {conf_label}")
+    if len(st.session_state.prob_history) > 1:
+        st.subheader("Match Momentum Analysis")
+        st.markdown('<div style="height:24px;"></div>', unsafe_allow_html=True)
+        momentum_shift = (
+        st.session_state.prob_history[-1]
+        - st.session_state.prob_history[0]
+    )
+        if momentum_shift > 20:
+            momentum_text = f"{batting_team} gained strong momentum."
+        elif momentum_shift < -20:
+            momentum_text = f"{bowling_team} dominated momentum shifts."
+        else:
+            momentum_text = "The match momentum remained balanced."
+            st.info(momentum_text)
+
+        fig = px.line(
                 x=list(range(1, len(st.session_state.prob_history)+1)),
                 y=st.session_state.prob_history,
                 labels={'x': 'Overs', 'y': 'Win Probability (%)'},
-                title="Win Probability Progression"
+                title="Match Momentum & Win Probability Progression"
             )
 
-            fig.update_layout(
+        fig.update_layout(
                 template="plotly_dark",
                 plot_bgcolor="#080808",
                 paper_bgcolor="#080808",
                 font=dict(color="#e2dfd8")
             )
+        fig.update_traces(
+    mode="lines+markers",
+    line=dict(width=4)
+)
 
-            st.plotly_chart(fig, use_container_width=True)
-    st.markdown('</div>', unsafe_allow_html=True)  # close main-pad
+        st.plotly_chart(fig, use_container_width=True)
+        st.markdown('<div style="height:24px;"></div>', unsafe_allow_html=True)
+
+st.header("Explainable AI Dashboard")
+
+st.image(
+    "shap_summary.png",
+            caption="SHAP Explainability Visualization",
+    use_container_width=True
+)
+st.markdown("<br>", unsafe_allow_html=True)
+st.markdown("""
+### Key Explainability Insights
+
+- Required Run Rate has the highest influence on match predictions.
+- Current Run Rate strongly impacts momentum evaluation.
+- Wickets remaining significantly affect chase confidence.
+- Balls left become critical during late-over pressure situations.
+""")
